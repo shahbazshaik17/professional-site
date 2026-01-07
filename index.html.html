@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaik Mohammed Saleem | ServiceNow Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f3f3f1; /* Soft architectural grey */
+            --text-main: #111111;
+            --text-secondary: #555555;
+            --accent: #2c2c2c;
+            --border-color: #dcdcdc;
+            --card-hover: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* --- LAYOUT GRID --- */
+        .main-wrapper {
+            display: grid;
+            grid-template-columns: 350px 1fr; /* Fixed Sidebar + Scrollable Content */
+            min-height: 100vh;
+        }
+
+        /* --- STICKY SIDEBAR (Left) --- */
+        .sidebar {
+            background-color: var(--bg-color);
+            padding: 4rem 2.5rem;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .profile-header h1 {
+            font-size: 2.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .profile-header .role {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            display: block;
+            margin-bottom: 2rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .nav-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .nav-links a {
+            font-size: 1.2rem;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            color: #999;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-main);
+            padding-left: 10px;
+        }
+
+        .contact-details {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-details p {
+            margin-bottom: 0.5rem;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            border-bottom: 1px solid var(--text-main);
+            padding-bottom: 2px;
+        }
+
+        /* --- CONTENT AREA (Right) --- */
+        .content {
+            padding: 4rem 5rem;
+            max-width: 1000px;
+        }
+
+        section {
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s forwards;
+        }
+
+        section:nth-child(1) { animation-delay: 0.1s; }
+        section:nth-child(2) { animation-delay: 0.2s; }
+        section:nth-child(3) { animation-delay: 0.3s; }
+        section:nth-child(4) { animation-delay: 0.4s; }
+
+        .section-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+            margin-left: 1rem;
+        }
+
+        /* --- SUMMARY --- */
+        .summary-text {
+            font-size: 1.8rem;
+            line-height: 1.4;
+            font-family: 'Syne', sans-serif;
+            font-weight: 400;
+        }
+
+        /* --- EXPERIENCE --- */
+        .exp-item {
+            border-left: 2px solid var(--border-color);
+            padding-left: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .exp-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            background: var(--text-main);
+            border-radius: 50%;
+        }
+
+        .exp-role {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .exp-company {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- PROJECTS GRID (Bento Style) --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: #fff;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-color: var(--text-main);
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tags {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            background: #eee;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+        }
+
+        /* --- SKILLS (Minimalist List) --- */
+        .skills-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-pill {
+            border: 1px solid var(--text-main);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .skill-pill:hover {
+            background: var(--text-main);
+            color: #fff;
+        }
+
+        /* --- EDUCATION TABLE --- */
+        .edu-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .edu-table td {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        .edu-year {
+            font-weight: 700;
+            width: 100px;
+            font-family: 'Syne', sans-serif;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 900px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                height: auto;
+                position: relative;
+                padding: 3rem 1.5rem;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .content {
+                padding: 3rem 1.5rem;
+            }
+            .summary-text {
+                font-size: 1.4rem;
+            }
+            .nav-links {
+                display: none; /* Hide nav links on mobile for minimalism */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <aside class="sidebar">
+            <div class="profile-header">
+                <h1>Shaik<br>Mohammed<br>Saleem</h1>
+                <span class="role">ServiceNow Developer &<br>Application Dev Associate Aspirant</span>
+                
+                <ul class="nav-links">
+                    <li><a href="#about" class="active">01. About</a></li>
+                    <li><a href="#skills">02. Expertise</a></li>
+                    <li><a href="#projects">03. Works</a></li>
+                    <li><a href="#experience">04. Timeline</a></li>
+                </ul>
+            </div>
+
+            <div class="contact-area">
+                <div class="contact-details">
+                    <p>Tirupati, Andhra Pradesh, India</p>
+                    <p><a href="mailto:mohdsaleemshaik918@gmail.com">mohdsaleemshaik918@gmail.com</a></p>
+                    <p><a href="tel:+918309152901">+91 8309152901</a></p>
+                </div>
+                <div class="social-links">
+                    <a href="https://linkedin.com/in/mohammed-saleem-shaik" target="_blank">LinkedIn</a>
+                    <a href="https://github.com/shahbazshaik17" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+            
+            <section id="about">
+                <h2 class="section-title">Introduction</h2>
+                <p class="summary-text">
+                    I am a versatile software developer focused on crafting robust and scalable applications. With a solid background in development and system optimization, I thrive in agile environments and am eager to join a forward-thinking team to deliver high-impact technical solutions
+                </p>
+            </section>
+
+            <section id="skills">
+                <h2 class="section-title">Core Competencies</h2>
+                <div class="skills-wrapper">
+                    <div class="skill-pill">ServiceNow CSA</div>
+                    <div class="skill-pill">Flow Designer</div>
+                    <div class="skill-pill">ACLs & Roles</div>
+                    <div class="skill-pill">Business Rules</div>
+                    <div class="skill-pill">Client Scripting</div>
+                    <div class="skill-pill">REST Integrations</div>
+                    
+                    <div class="skill-pill">Python</div>
+                    <div class="skill-pill">Java</div>
+                    <div class="skill-pill">Node.js</div>
+                    <div class="skill-pill">MongoDB</div>
+                    <div class="skill-pill">Express.js</div>
+                    
+                    <div class="skill-pill">NLP</div>
+                    <div class="skill-pill">Git/GitHub</div>
+                </div>
+            </section>
+
+            <section id="projects">
+                <h2 class="section-title">Selected Works</h2>
+                <div class="project-grid">
+                    <div class="project-card">
+                        <div>
+                            <h3>Real-Time Chat App</h3>
+                            <p>One-to-one & group chat application with live sockets.</p>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Socket.io</span>
+                            <span class="tag">MongoDB</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div>
+                            <h3>REST API Suite</h3>
+                            <p>Modular APIs with authentication & efficient data processing.</p>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Express.js</span>
+                            <span class="tag">Backend</span>
+                            <span class="tag">Scalable</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div>
+                            <h3>Fake News Detection</h3>
+                            <p>ML model for classifying real vs fake news using NLP techniques.</p>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Scikit-learn</span>
+                            <span class="tag">NLP</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience">
+                <h2 class="section-title">Experience & Education</h2>
+                
+                <div class="exp-item">
+                    <div class="exp-role">Technical Support Engineer</div>
+                    <div class="exp-company">Goodmind.app (Non-profit)</div>
+                    <p><em>Apr 2025 - Jun 2025</em></p>
+                    <p style="margin-top: 10px;">Resolved platform issues and delivered end-to-end technical support. [_start]Provided structured feedback to developers for bug discovery.</p>
+                </div>
+
+                <h3 style="margin: 3rem 0 1.5rem 0; font-family: 'Syne';">Education</h3>
+                <table class="edu-table">
+                    <tr>
+                        <td class="edu-year">2026</td>
+                        <td>
+                            <strong>B.Tech CSE (AIML)</strong><br>
+                            Mohan Babu University<br>
+                            <small>CGPA: 8.07 </small>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="edu-year">2022</td>
+                        <td>
+                            <strong>12th Grade</strong><br>
+                            Narayana Junior College
+                        </td>
+                    </tr>
+                </table>
+
+                <h3 style="margin: 3rem 0 1.5rem 0; font-family: 'Syne';">Certifications</h3>
+                <div class="project-card" style="border: 1px dashed var(--text-main);">
+                    <strong>ServiceNow Certified System Administrator (CSA)</strong><br>
+                    Completed July 02, 2025 
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
